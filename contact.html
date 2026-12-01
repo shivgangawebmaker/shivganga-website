@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -742,3 +741,159 @@
             <div>
               <strong>WhatsApp / Call</strong>
               <span>+91 73670 87455
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <strong>Delivery Time</strong>
+              <span>3 to 5 Working Days</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+              <strong>Support Hours</strong>
+              <span>Mon – Sun, 9:00 AM – 9:00 PM IST</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" class="form-control" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="phone" class="form-control" placeholder="e.g. 9876543210" required />
+            </div>
+
+            <div class="form-group">
+              <label for="business">Business Category *</label>
+              <select id="business" class="form-control" required>
+                <option value="">Select your business type</option>
+                <option value="Clinic / Hospital">Clinic / Hospital</option>
+                <option value="Coaching / School">Coaching / School</option>
+                <option value="Real Estate">Real Estate</option>
+                <option value="Local Business / Banquet">Local Business / Shop / Banquet</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="city">City / Area (Optional)</label>
+              <input type="text" id="city" class="form-control" placeholder="e.g. Loma, Vaishali, Patna, Muzaffarpur" />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Details (Optional)</label>
+              <textarea id="message" rows="3" class="form-control" placeholder="Tell us briefly about your business..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              <i class="fa-brands fa-whatsapp"></i> Send Enquiry via WhatsApp
+            </button>
+            <p class="form-status" id="formStatus">Redirecting you to WhatsApp...</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-code"></i></div>
+            <div>Shivganga <span>Web Maker</span></div>
+          </a>
+          <p>High-speed, mobile-responsive websites for clinics, coaching institutes, real estate, and local businesses. Proudly serving clients from Loma, Bihar, India.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio &amp; Live Demos</a></li>
+            <li><a href="contact.html">Pricing &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Office &amp; Support</h4>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-location-dot" style="color: #38bdf8; margin-right: 6px;"></i> Loma, Bihar, India</li>
+            <li><a href="https://wa.me/917367087455" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color: #25d366; margin-right: 6px;"></i> +91 73670 87455</a></li>
+            <li><i class="fa-solid fa-globe" style="color: #38bdf8; margin-right: 6px;"></i> shivgangawebmaker.online</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear"></span> <strong>Shivganga Web Maker</strong> • Loma, Bihar, India. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/917367087455?text=Hi%20Shivganga%20Web%20Maker,%20I%20want%20to%20discuss%20the%20₹4,999%20website%20package." target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Chat with Shivganga Web Maker on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+      const icon = mobileMenuBtn.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-xmark');
+      });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const business = document.getElementById('business').value;
+      const city = document.getElementById('city').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const whatsappText =
+        `Hello Shivganga Web Maker,%0A` +
+        `*Name:* ${encodeURIComponent(name)}%0A` +
+        `*Phone:* ${encodeURIComponent(phone)}%0A` +
+        `*Business Type:* ${encodeURIComponent(business)}%0A` +
+        (city ? `*Location:* ${encodeURIComponent(city)}%0A` : '') +
+        (message ? `*Details:* ${encodeURIComponent(message)}` : '');
+
+      formStatus.style.display = 'block';
+      window.open(`https://wa.me/917367087455?text=${whatsappText}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+            </html>
