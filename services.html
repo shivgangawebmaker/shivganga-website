@@ -1,0 +1,662 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Shivganga Web Maker — Websites for Clinics, Coaching, Real Estate &amp; Local Businesses</title>
+  <meta name="description" content="Explore custom website packages for Clinics, Hospitals, Coaching Institutes, Schools, Real Estate, and Local Businesses by Shivganga Web Maker in Loma, Bihar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy-950: #050d1f;
+      --navy-900: #0a192f;
+      --navy-800: #112240;
+      --navy-700: #1d3557;
+      --blue-600: #1d4ed8;
+      --blue-500: #2563eb;
+      --blue-400: #38bdf8;
+      --white: #ffffff;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-800);
+      background-color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-400));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .logo span { color: var(--blue-400); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--slate-200);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--blue-400); }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background: var(--blue-400);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-whatsapp-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--whatsapp);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp-nav:hover {
+      background-color: var(--whatsapp-dark);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: var(--navy-900);
+      padding: 16px 20px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 14px;
+    }
+
+    .mobile-drawer.open { display: flex; }
+
+    .mobile-drawer a {
+      color: var(--slate-100);
+      font-weight: 500;
+      padding: 6px 0;
+    }
+
+    .mobile-drawer a.active {
+      color: var(--blue-400);
+      font-weight: 700;
+    }
+
+    /* Page Hero */
+    .page-hero {
+      background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
+                  linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 72px 0;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--blue-400);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .page-hero p {
+      color: var(--slate-200);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Detailed Services */
+    section { padding: 76px 0; }
+
+    .services-detailed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .service-detail-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 12px 32px rgba(10, 25, 47, 0.05);
+      transition: border-color 0.25s ease;
+    }
+
+    .service-detail-card:hover {
+      border-color: var(--blue-500);
+    }
+
+    .service-category-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--blue-500);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .service-detail-card h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+    }
+
+    .service-detail-card p {
+      color: var(--slate-600);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .feature-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 20px;
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .feature-columns li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--slate-800);
+      font-weight: 500;
+    }
+
+    .feature-columns li i {
+      color: var(--whatsapp-dark);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .service-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--whatsapp);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 22px;
+      border-radius: 10px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--blue-500);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-demo-link:hover {
+      border-color: var(--blue-500);
+      background: var(--slate-50);
+    }
+
+    .service-highlight-panel {
+      background: linear-gradient(145deg, var(--navy-900), var(--navy-800));
+      color: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .service-highlight-panel h3 {
+      font-size: 1.15rem;
+      color: var(--blue-400);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--slate-200);
+    }
+
+    .panel-list li {
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .panel-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .panel-list strong {
+      color: var(--white);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Included In Every Website */
+    .included-section {
+      background: var(--slate-50);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--blue-500);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+    }
+
+    .section-header p { color: var(--slate-600); }
+
+    .included-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .included-box {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .included-box i {
+      font-size: 1.5rem;
+      color: var(--blue-500);
+      margin-bottom: 12px;
+    }
+
+    .included-box h3 {
+      font-size: 1.08rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .included-box p {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-950);
+      color: var(--slate-400);
+      padding: 52px 0 28px;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand p {
+      margin-top: 12px;
+      color: var(--slate-400);
+      max-width: 340px;
+      font-size: 0.9rem;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a:hover { color: var(--blue-400); }
+
+    .footer-bottom { text-align: center; }
+    .footer-bottom strong { color: var(--white); }
+
+    /* Floating WhatsApp */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1200;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--whatsapp);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .floating-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 992px) {
+      .service-detail-card { grid-template-columns: 1fr; }
+      .included-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn-whatsapp-nav span { display: none; }
+      .btn-whatsapp-nav { padding: 10px 13px; }
+      section { padding: 56px 0; }
+      .service-detail-card { padding: 24px 20px; }
+      .feature-columns,
+      .included-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-code"></i></div>
+        <div>Shivganga <span>Web Maker</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/917367087455?text=Hi%20Shivganga%20Web%20Maker,%20I%20want%20to%20enquire%20about%20your%20website%20services." target="_blank" rel="noopener" class="btn-whatsapp-nav" aria-label="Chat on WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Chat on WhatsApp</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="services.html" class="mobile-link active">Services</a>
+      <a href="portfolio.html" class="mobile-link">Portfolio</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-badge"><i class="fa-solid fa-layer-group"></i> All-Inclusive ₹4,999 Websites</div>
+      <h1>Industry-Specific Website Solutions</h1>
+      <p>Every business has different customers. We design specialized, high-speed websites built to bring direct calls and WhatsApp enquiries for your exact industry.</p>
+    </div>
+  </section>
+
+  <!-- Detailed Services Breakdown -->
+  <section>
+    <div class="container">
+      <div class="services-detailed-list">
+
+        <!-- 1. Clinic / Hospital -->
+        <article class="service-detail-card" id="clinic">
+          <div>
+            <span class="service-category-tag"><i class="fa-solid fa-hospital"></i> Healthcare &amp; Medical</span>
+            <h2>Clinic &amp; Hospital Websites</h2>
+            <p>Help patients find your clinic on Google, verify doctor credentials, check OPD timings, and book appointments in seconds via WhatsApp—without third-party commission fees.</p>
+            <ul class="feature-columns">
+              <li><i class="fa-solid fa-circle-check"></i> Doctor Qualification &amp; Bio</li>
+              <li><i class="fa-solid fa-circle-check"></i> Treatment &amp; Specialty List</li>
+              <li><i class="fa-solid fa-circle-check"></i> 1-Click WhatsApp Slot Booking</li>
+              <li><i class="fa-solid fa-circle-check"></i> OPD &amp; Emergency Timings</li>
+              <li><i class="fa-solid fa-circle-check"></i> Google Maps Clinic Directions</li>
+              <li><i class="fa-solid fa-circle-check"></i> Patient Review Showcase</li>
+            </ul>
+            <div class="service-action-row">
+              <a href="https://wa.me/917367087455?text=Hi%20Shivganga%20Web%20Maker,%20I%20want%20a%20Clinic%20/%20Hospital%20website%20at%20₹4,999." target="_blank" rel="noopener" class="btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Enquire for Clinic Website
+              </a>
+              <a href="demo-dental.html" class="btn-demo-link">
+                View Dental Clinic Demo <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="service-highlight-panel">
+            <h3><i class="fa-solid fa-stethoscope"></i> Ideal For</h3>
+            <ul class="panel-list">
+              <li><strong>Dental &amp; Eye Clinics</strong> Showcase painless procedures &amp; equipment.</li>
+              <li><strong>Nursing Homes &amp; Polyclinics</strong> Multi-doctor schedules &amp; department directory.</li>
+              <li><strong>Diagnostic Labs &amp; Pharmacies</strong> Home sample collection requests on WhatsApp.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. Coaching / School -->
+        <article class="service-detail-card" id="coaching">
+          <div>
+            <span class="service-category-tag"><i class="fa-solid fa-graduation-cap"></i> Education &amp; Training</span>
+            <h2>Coaching Institute &amp; School Websites</h2>
+            <p>Turn online searches into confirmed student admissions. Highlight your toppers, batch schedules, fee structure, and let parents book a free demo class directly on WhatsApp.</p>
+            <ul class="feature-columns">
+              <li><i class="fa-solid fa-circle-check"></i> JEE / NEET / Board Batches</li>
+              <li><i class="fa-solid fa-circle-check"></i> Transparent Fee Structure</li>
+              <li><i class="fa-solid fa-circle-check"></i> Toppers &amp; Rankers Gallery</li>
+              <li><i class="fa-solid fa-circle-check"></i> Free Demo Class Lead Form</li>
+              <li><i class="fa-solid fa-circle-check"></i> Faculty &amp; Campus Highlights</li>
+              <li><i class="fa-solid fa-circle-check"></i> Notice Board &amp; Results Section</li>
+            </ul>
+            <div class="service-action-row">
+              <a href="https://wa.me/917367087455?text=Hi%20Shivganga%20Web%20Maker,%20I%20want%20a%20Coaching%20/%20School%20website%20at%20₹4,999." target="_blank" rel="noopener" class="btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Enquire for Coaching Website
+              </a>
+              <a href="demo-coaching.html" class="btn-demo-link">
+                View Coaching Demo <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="service-highlight-panel">
+            <h3><i class="fa-solid fa-award"></i> Ideal For</h3>
+            <ul class="panel-list">
+              <li><strong>JEE, NEET &amp; Competitive Coaching</strong> Display rankers, test series &amp; batch dates.</li>
+              <li><strong>CBSE / ICSE / State Schools</strong> Admission forms, prospectus &amp; campus gallery.</li>
+              <li><strong>Computer &amp; Skill Institutes</strong> Course syllabus &amp; placement highlights.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3. Real Estate -->
+        <article class="service-detail-card" id="realestate">
+          <div>
+            <span class="service-category-tag"><i class="fa-solid fa-building"></i> Property &amp; Builders</span>
+            <h2>Real Estate &amp; Property Websites</h2>
+            <p>Present residential plots, flats, and commercial projects with high-clarity layouts, floor plans, price ranges, and instant site-visit booking on WhatsApp.</p>
+            <ul class="feature-columns">
+              <li><i class="fa-solid fa-circle-check"></i> Featured Property Listings</li>
+              <li><i class="fa-solid fa-circle-check"></i> Floor Plans &amp; Amenities</li>
+              <li><i class="fa-solid fa-circle-check"></i> High-Res Photo Galleries</li>
+              <li><i class="fa-solid fa-circle-check"></i> Site Visit WhatsApp Booking</li>
+              <li><i class="fa-solid fa-circle-check"></i> Location &amp; Connectivity
