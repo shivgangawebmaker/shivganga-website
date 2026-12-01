@@ -1,0 +1,664 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmileCare Dental Clinic | Painless Dental Care &amp; Implants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy-950: #050d1f;
+      --navy-900: #0a192f;
+      --teal-700: #0369a1;
+      --teal-600: #0284c7;
+      --teal-500: #0ea5e9;
+      --teal-100: #e0f2fe;
+      --white: #ffffff;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-800);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Agency Demo Top Bar */
+    .agency-topbar {
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 10px 0;
+      font-size: 0.86rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .agency-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-agency-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .back-agency-link:hover { text-decoration: underline; }
+
+    .agency-cta-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    /* Clinic Navbar */
+    .clinic-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 14px 0;
+    }
+
+    .clinic-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .clinic-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .clinic-logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-600), var(--teal-500));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clinic-logo span { color: var(--teal-600); }
+
+    .clinic-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .clinic-links a:hover { color: var(--teal-600); }
+
+    .btn-book-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-book-nav:hover { background: var(--whatsapp-dark); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0a192f 0%, #0369a1 100%);
+      color: var(--white);
+      padding: 76px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #e0f2fe;
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .btn-wa-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: var(--white);
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-wa-hero:hover { background: var(--whatsapp-dark); }
+
+    .btn-outline-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      font-weight: 600;
+      padding: 14px 22px;
+      border-radius: 10px;
+    }
+
+    .hero-timings-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .hero-timings-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timing-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.94rem;
+    }
+
+    .timing-row:last-of-type { border-bottom: none; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--teal-600);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+    }
+
+    .section-header p { color: var(--slate-600); }
+
+    /* Treatments */
+    .treatments-section { background: var(--slate-50); }
+
+    .treatments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .treatment-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .treatment-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--teal-500);
+    }
+
+    .t-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--teal-100);
+      color: var(--teal-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .treatment-card h3 {
+      font-size: 1.15rem;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .treatment-card p {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      margin-bottom: 14px;
+    }
+
+    .t-book {
+      color: var(--teal-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Doctor Profile */
+    .doctor-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 14px 34px rgba(10, 25, 47, 0.06);
+    }
+
+    .doctor-avatar-box {
+      background: linear-gradient(145deg, var(--teal-100), #bae6fd);
+      border-radius: 16px;
+      padding: 38px 20px;
+      text-align: center;
+      color: var(--navy-900);
+    }
+
+    .doctor-avatar-box i {
+      font-size: 4.5rem;
+      color: var(--teal-700);
+      margin-bottom: 14px;
+    }
+
+    .doctor-avatar-box strong {
+      display: block;
+      font-size: 1.15rem;
+    }
+
+    .doctor-avatar-box span {
+      font-size: 0.88rem;
+      color: var(--teal-700);
+      font-weight: 600;
+    }
+
+    .doctor-info h3 {
+      font-size: 1.75rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .doctor-creds {
+      color: var(--teal-700);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .doctor-info p {
+      color: var(--slate-600);
+      margin-bottom: 18px;
+    }
+
+    .doctor-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .d-stat {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Appointment Section */
+    .appointment-section {
+      background: linear-gradient(180deg, var(--navy-900), var(--navy-950));
+      color: var(--white);
+    }
+
+    .appointment-section .section-header h2 { color: var(--white); }
+    .appointment-section .section-header p { color: #cbd5e1; }
+
+    .booking-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--white);
+      color: var(--slate-800);
+      border-radius: 20px;
+      padding: 34px 30px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--teal-600);
+    }
+
+    .btn-submit-wa {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-submit-wa:hover { background: var(--whatsapp-dark); }
+
+    footer {
+      background: var(--navy-950);
+      color: #94a3b8;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.88rem;
+    }
+
+    footer a { color: #38bdf8; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .doctor-card { grid-template-columns: 1fr; }
+      .treatments-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .clinic-links { display: none; }
+      .treatments-grid,
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar back to Shivganga Web Maker -->
+  <div class="agency-topbar">
+    <div class="container agency-topbar-inner">
+      <a href="portfolio.html" class="back-agency-link">← Back to Shivganga Web Maker</a>
+      <a href="https://wa.me/917367087455?text=Hi%20Shivganga%20Web%20Maker,%20I%20want%20a%20Dental%20Clinic%20website%20like%20SmileCare%20at%20₹4,999." target="_blank" rel="noopener" class="agency-cta-mini">
+        <i class="fa-brands fa-whatsapp"></i> Get This Site for ₹4,999
+      </a>
+    </div>
+  </div>
+
+  <!-- Clinic Navbar -->
+  <header class="clinic-nav">
+    <div class="container clinic-nav-inner">
+      <a href="#top" class="clinic-logo">
+        <div class="clinic-logo-icon"><i class="fa-solid fa-tooth"></i></div>
+        <div>SmileCare <span>Dental</span></div>
+      </a>
+
+      <nav class="clinic-links">
+        <a href="#treatments">Treatments</a>
+        <a href="#doctor">Doctor</a>
+        <a href="#timings">Timings</a>
+        <a href="#book">Book Slot</a>
+      </nav>
+
+      <a href="https://wa.me/917367087455?text=Hello%20SmileCare%20Dental%20Clinic,%20I%20want%20to%20book%20a%20dental%20appointment." target="_blank" rel="noopener" class="btn-book-nav">
+        <i class="fa-brands fa-whatsapp"></i> Book Appointment
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill"><i class="fa-solid fa-shield-heart"></i> 100% Painless &amp; Sterilized Dental Care</div>
+        <h1>Healthy, Confident Smiles for Your Whole Family</h1>
+        <p>Advanced digital X-ray, painless single-sitting RCT, dental implants, and braces under expert care—with instant WhatsApp slot confirmation.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/917367087455?text=Hello%20SmileCare%20Dental%20Clinic,%20I%20want%20to%20book%20an%20appointment%20today." target="_blank" rel="noopener" class="btn-wa-hero">
+            <i class="fa-brands fa-whatsapp"></i> 1-Click WhatsApp Booking
+          </a>
+          <a href="#treatments" class="btn-outline-hero">Explore Treatments</a>
+        </div>
+      </div>
+
+      <div class="hero-timings-card" id="timings">
+        <h3><i class="fa-regular fa-clock"></i> Clinic OPD Timings</h3>
+        <div class="timing-row">
+          <span>Mon – Sat (Morning)</span>
+          <strong>9:30 AM – 1:30 PM</strong>
+        </div>
+        <div class="timing-row">
+          <span>Mon – Sat (Evening)</span>
+          <strong>4:00 PM – 8:30 PM</strong>
+        </div>
+        <div class="timing-row">
+          <span>Sunday (By Appointment)</span>
+          <strong>10:00 AM – 1:00 PM</strong>
+        </div>
+        <div class="timing-row">
+          <span>Emergency Helpline</span>
+          <strong>+91 73670 87455</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Painless Dental Treatments -->
+  <section class="treatments-section" id="treatments">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Specialties</span>
+        <h2>Painless Dental Treatments</h2>
+        <p>Modern rotary endodontics and gentle anesthesia for a stress-free dental visit.</p>
+      </div>
+
+      <div class="treatments-grid">
+        <div class="treatment-card">
+          <div class="t-icon"><i class="fa-solid fa-tooth"></i></div>
+          <h3>Single-Sitting Root Canal</h3>
+          <p>Painless rotary RCT to save infected teeth in a single comfortable visit with digital X-ray precision.</p>
+          <a href="https://wa.me/917367087455?text=Hi%20SmileCare%20Dental,%20I%20want%20to%20enquire%20about%20Root%20Canal%20Treatment." target="_blank" rel="noopener" class="t-book">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="treatment-card">
+          <div class="t-icon"><i class="fa-solid fa-teeth"></i></div>
+          <h3>Dental Implants &amp; Crowns</h3>
+          <p>Permanent titanium implants and natural-looking Zirconia crowns to replace missing teeth.</p>
+          <a href="https://wa.me/917367087455?text=Hi%20SmileCare%20Dental,%20I%20want%20to%20enquire%20about%20Dental%20Implants." target="_blank" rel="noopener" class="t-book">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="treatment-card">
+          <div class="t-icon"><i class="fa-solid fa-face-smile-beam"></i></div>
+          <h3>Braces &amp; Clear Aligners</h3>
+          <p>Metal, ceramic, and invisible aligners for teens and adults to align crooked teeth.</p>
+          <a href="https://wa.me/917367087455?text=Hi%20SmileCare%20Dental,%20I%20want%20to%20enquire%20about%20Braces%20/%20Aligners." target="_blank" rel="noopener" class="t-book">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="treatment-card">
+          <div class="t-icon"><i class="fa-solid fa-sparkles"></i></div>
+          <h3>Scaling &amp; Teeth Whitening</h3>
+          <p>Ultrasonic plaque removal, stain cleaning, and laser whitening for a brighter smile in 30 minutes.</p>
+          <a href="https://wa.me/917367087455?text=Hi%20SmileCare%20Dental,%20I%20want%20to%20book%20Teeth%20Cleaning%20/%20Whitening." target="_blank" rel="noopener" class="t-book">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="treatment-card">
+          <div class="t-icon"><i class="fa-solid fa-child"></i></div>
+          <h3>Pediatric Kids Dentistry</h3>
+          <p>Gentle cavity care, fluoride protection, and painless milk-tooth treatments for children.</p>
+          <a href="https://wa.me/917367087455?text=Hi%20SmileCare%20Dental,%20I%20want%20a%20Kids%20Dental%20checkup." target="_blank" rel="noopener" class="t-book">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="treatment-card">
+          <div class="t-icon"><i class="fa-solid fa-kit-medical"></i></div>
+          <h3>Wisdom Tooth Extraction</h3>
+          <p>Safe, minimally invasive removal of impacted wisdom teeth with fast healing guidance.</p>
+          <a href="https://wa.me/917367087455?text=Hi%20SmileCare%20Dental,%20I%20want%20to%20enquire%20about%20Wisdom%20Tooth%20Extraction." target="_blank" rel="noopener" class="t-book">Book Consultation <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctor Profile -->
+  <section id="doctor">
+    <div class="container">
+      <div class="doctor-card">
+        <div class="doctor-avatar-box">
+          <i class="fa-solid fa-user-doctor"></i>
+          <strong>Dr. Ananya Verma</strong>
+          <span>BDS, MDS (Endodontics)</span>
+        </div>
+        <div class="doctor-info">
+          <span class="section-tag">Chief Dental Surgeon</span>
+          <h3>Meet Dr. Ananya Verma</h3>
+          <div class="doctor-creds">BDS, MDS • 9+ Years Clinical Experience • 4,500+ Happy Patients</div>
+          <p>Specializing in painless single-sitting root canal treatments, cosmetic smile design, and dental implants. Our clinic follows strict 7-step autoclave sterilization for every instrument.</p>
+          <div class="doctor-stats">
+            <div class="d-stat"><i class="fa-solid fa-check-double" style="color:#0284c7;"></i> 4,500+ Patients Treated</div>
+            <div class="d-stat"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> 4.9/5 Patient Rating</div>
+            <div class="d-stat"><i class="fa-solid fa-shield-virus" style="color:#059669;"></i> 100% Sterilized</div>
+          </div>
+          <a href="https://wa.me/917367087455?text=Hello%20Dr.%20Ananya%20Verma,%20I%20would%20like%20to%20book%20a%20consultation%20at%20SmileCare%20Dental%20Clinic." target="_blank" rel="noopener" class="btn-wa-hero">
+            <i class="fa-brands fa-whatsapp"></i> Book with Dr. Verma
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Form -->
+  <section class="appointment-section" id="book">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" style="color:#38bdf8;">Instant Slot Request</span>
+        <h2>Book Your Dental Appointment</h2>
+        <p>Select your preferred treatment and time slot—your booking request opens directly on WhatsApp.</p>
+      </div>
+
+      <div class="booking-box">
+        <form id="dentalForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pName">Patient Name *</label>
+              <input type="text" id="pName" class="form-control" placeholder="Enter full name" required />
+            </div>
+            <d
