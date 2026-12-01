@@ -1,0 +1,681 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Palace Banquet | Grand Weddings, Receptions &amp; Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy-950: #050d1f;
+      --navy-900: #0a192f;
+      --royal-800: #112240;
+      --blue-600: #2563eb;
+      --blue-400: #38bdf8;
+      --gold-500: #d97706;
+      --gold-400: #fbbf24;
+      --gold-100: #fef3c7;
+      --white: #ffffff;
+      --slate-50: #f8fafc;
+      --slate-200: #e2e8f0;
+      --slate-600: #475569;
+      --slate-800: #1e293b;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-800);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Agency Demo Top Bar */
+    .agency-topbar {
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 10px 0;
+      font-size: 0.86rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .agency-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-agency-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue-400);
+      font-weight: 700;
+    }
+
+    .back-agency-link:hover { text-decoration: underline; }
+
+    .agency-cta-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    /* Banquet Navbar */
+    .banquet-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 14px 0;
+    }
+
+    .banquet-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .banquet-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .banquet-logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-900), var(--gold-500));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banquet-logo span { color: var(--gold-500); }
+
+    .banquet-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .banquet-links a:hover { color: var(--gold-500); }
+
+    .btn-check-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+
+    .btn-check-nav:hover { background: var(--whatsapp-dark); }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 80% 25%, rgba(251, 191, 36, 0.18), transparent 45%),
+                  linear-gradient(145deg, #050d1f 0%, #112240 100%);
+      color: var(--white);
+      padding: 80px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--gold-400);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-wa-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: var(--white);
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-wa-hero:hover { background: var(--whatsapp-dark); }
+
+    .btn-outline-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      font-weight: 600;
+      padding: 14px 22px;
+      border-radius: 10px;
+    }
+
+    .capacity-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .capacity-panel h3 {
+      color: var(--gold-400);
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .cap-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.94rem;
+    }
+
+    .cap-row:last-child { border-bottom: none; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--gold-500);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+    }
+
+    .section-header p { color: var(--slate-600); }
+
+    /* Capacity Spaces */
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .space-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .space-card i {
+      font-size: 1.8rem;
+      color: var(--gold-500);
+      margin-bottom: 12px;
+    }
+
+    .space-card h3 {
+      font-size: 1.08rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .space-card strong {
+      display: block;
+      color: var(--blue-600);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .space-card span {
+      font-size: 0.86rem;
+      color: var(--slate-600);
+    }
+
+    /* Packages */
+    .packages-section { background: var(--slate-50); }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .package-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .package-card.featured {
+      border: 2px solid var(--gold-500);
+      box-shadow: 0 18px 36px rgba(217, 119, 6, 0.12);
+    }
+
+    .pkg-tag {
+      align-self: flex-start;
+      background: var(--gold-100);
+      color: #b45309;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .package-card h3 {
+      font-size: 1.25rem;
+      color: var(--navy-900);
+    }
+
+    .pkg-price {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin: 10px 0 14px;
+    }
+
+    .pkg-price span {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--slate-600);
+    }
+
+    .pkg-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .pkg-list i {
+      color: var(--whatsapp-dark);
+      margin-right: 6px;
+    }
+
+    .btn-pkg-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 10px;
+    }
+
+    .btn-pkg-wa:hover { background: var(--gold-500); }
+
+    /* Date Availability Form */
+    .enquiry-section {
+      background: linear-gradient(180deg, var(--navy-900), var(--navy-950));
+      color: var(--white);
+    }
+
+    .enquiry-section .section-header h2 { color: var(--white); }
+    .enquiry-section .section-header p { color: #cbd5e1; }
+
+    .enquiry-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--white);
+      color: var(--slate-800);
+      border-radius: 20px;
+      padding: 34px 30px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-500);
+    }
+
+    .btn-submit-wa {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-submit-wa:hover { background: var(--whatsapp-dark); }
+
+    footer {
+      background: var(--navy-950);
+      color: #94a3b8;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.88rem;
+    }
+
+    footer a { color: var(--blue-400); font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .spaces-grid { grid-template-columns: repeat(2, 1fr); }
+      .packages-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .banquet-links { display: none; }
+      .spaces-grid,
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar back to Shivganga Web Maker -->
+  <div class="agency-topbar">
+    <div class="container agency-topbar-inner">
+      <a href="portfolio.html" class="back-agency-link">← Back to Shivganga Web Maker</a>
+      <a href="https://wa.me/917367087455?text=Hi%20Shivganga%20Web%20Maker,%20I%20want%20a%20Banquet%20Hall%20website%20like%20Royal%20Palace%20at%20₹4,999." target="_blank" rel="noopener" class="agency-cta-mini">
+        <i class="fa-brands fa-whatsapp"></i> Get This Site for ₹4,999
+      </a>
+    </div>
+  </div>
+
+  <!-- Banquet Navbar -->
+  <header class="banquet-nav">
+    <div class="container banquet-nav-inner">
+      <a href="#top" class="banquet-logo">
+        <div class="banquet-logo-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+        <div>Royal <span>Palace Banquet</span></div>
+      </a>
+
+      <nav class="banquet-links">
+        <a href="#capacity">Capacity</a>
+        <a href="#packages">Packages</a>
+        <a href="#availability">Check Date</a>
+      </nav>
+
+      <a href="https://wa.me/917367087455?text=Hello%20Royal%20Palace%20Banquet,%20I%20want%20to%20check%20hall%20availability." target="_blank" rel="noopener" class="btn-check-nav">
+        <i class="fa-brands fa-whatsapp"></i> Check Availability
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill"><i class="fa-solid fa-crown"></i> Luxury AC Hall &amp; Open Lawn</div>
+        <h1>Celebrate Your Grand Wedding &amp; Special Events in Style</h1>
+        <p>Centralized AC banquet hall, lush green wedding lawn, custom stage floral decor, and multi-cuisine catering with ample parking.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/917367087455?text=Hello%20Royal%20Palace%20Banquet,%20I%20want%20to%20check%20booking%20dates%20and%20packages." target="_blank" rel="noopener" class="btn-wa-hero">
+            <i class="fa-brands fa-whatsapp"></i> Enquire Date on WhatsApp
+          </a>
+          <a href="#packages" class="btn-outline-hero">View Event Packages</a>
+        </div>
+      </div>
+
+      <div class="capacity-panel">
+        <h3><i class="fa-solid fa-users"></i> Venue Capacity Overview</h3>
+        <div class="cap-row">
+          <span>Grand AC Banquet Hall</span>
+          <strong>Up to 500 Guests</strong>
+        </div>
+        <div class="cap-row">
+          <span>Open Lush Wedding Lawn</span>
+          <strong>Up to 1,200 Guests</strong>
+        </div>
+        <div class="cap-row">
+          <span>AC Guest Rooms</span>
+          <strong>8 Luxury Rooms</strong>
+        </div>
+        <div class="cap-row">
+          <span>Dedicated Parking</span>
+          <strong>120+ Cars &amp; Bikes</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seating Capacity & Spaces -->
+  <section id="capacity">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Venue Highlights</span>
+        <h2>Spaces Designed for Every Occasion</h2>
+        <p>Flexible indoor and outdoor zones for ring ceremonies, haldi, weddings, receptions, and corporate meets.</p>
+      </div>
+
+      <div class="spaces-grid">
+        <div class="space-card">
+          <i class="fa-solid fa-snowflake"></i>
+          <h3>Grand AC Hall</h3>
+          <strong>350 Seated / 500 Floating</strong>
+          <span>Chandelier ceiling &amp; DJ acoustic setup</span>
+        </div>
+        <div class="space-card">
+          <i class="fa-solid fa-tree"></i>
+          <h3>Royal Open Lawn</h3>
+          <strong>800 Seated / 1,200 Floating</strong>
+          <span>Ideal for grand baraat &amp; mandap</span>
+        </div>
+        <div class="space-card">
+          <i class="fa-solid fa-utensils"></i>
+          <h3>Covered Dining Area</h3>
+          <strong>250 Guests at Once</strong>
+          <span>Hygienic buffet &amp; live chaat counters</span>
+        </div>
+        <div class="space-card">
+          <i class="fa-solid fa-square-parking"></i>
+          <h3>Valet &amp; Generator</h3>
+          <strong>24/7 Power Backup</strong>
+          <span>120+ car parking with security</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wedding & Party Packages -->
+  <section class="packages-section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Transparent Packages</span>
+        <h2>Wedding &amp; Party Packages</h2>
+        <p>Customizable packages for birthdays, engagements, weddings, and receptions.</p>
+      </div>
+
+      <div class="packages-grid">
+        <div class="package-card">
+          <span class="pkg-tag">Party &amp; Ring Ceremony</span>
+          <h3>Silver Celebration</h3>
+          <div class="pkg-price">₹45,000 <span>/ event</span></div>
+          <ul class="pkg-list">
+            <li><i class="fa-solid fa-circle-check"></i> AC Hall (Up to 250 Guests)</li>
+            <li><i class="fa-solid fa-circle-check"></i> Stage Backdrop &amp; Lighting</li>
+            <li><i class="fa-solid fa-circle-check"></i> 2 AC Changing Rooms</li>
+            <li><i class="fa-solid fa-circle-check"></i> Sound System &amp; Power Backup</li>
+          </ul>
+          <a href="https://wa.me/917367087455?text=Hello%20Royal%20Palace%20Banquet,%20I%20want%20details%20for%20the%20Silver%20Celebration%20Package." target="_blank" rel="noopener" class="btn-pkg-wa">
+            <i class="fa-brands fa-whatsapp"></i> Enquire Silver Plan
+          </a>
+        </div>
+
+        <div class="package-card featured">
+          <span class="pkg-tag">Most Booked Wedding Plan</span>
+          <h3>Royal Gold Wedding</h3>
+          <div class="pkg-price">₹95,000 <span>/ event</span></div>
+          <ul class="pkg-list">
+            <li><i class="fa-solid fa-circle-check"></i> AC Hall + Open Lawn (Up to 800 Guests)</li>
+            <li><i class="fa-solid fa-circle-check"></i> Grand Floral Stage &amp; Gate Decor</li>
+            <li><i class="fa-solid fa-circle-check"></i> 6 AC Guest Rooms + Bridal Suite</li>
+            <li><i class="fa-solid fa-circle-check"></i> DJ Floor, Mandap &amp; Generator</li>
+          </ul>
+          <a href="https://wa.me/917367087455?text=Hello%20Royal%20Palace%20Banquet,%20I%20want%20to%20book%20the%20Royal%20Gold%20Wedding%20Package." target="_blank" rel="noopener" class="btn-pkg-wa">
+            <i class="fa-brands fa-whatsapp"></i> Enquire Gold Plan
+          </a>
+        </div>
+
+        <div class="package-card">
+          <span class="pkg-tag">All-Inclusive Luxury</span>
+          <h3>Platinum Grand + Catering</h3>
+          <div class="pkg-price">₹1,65,000 <span>/ event</span></div>
+          <ul class="pkg-list">
+            <li><i class="fa-solid fa-circle-check"></i> Full Venue Access (1,200 Guests)</li>
+            <li><i class="fa-solid fa-circle-check"></i> Premium Theme Decor &amp; LED Wall</li>
+            <li><i class="fa-solid fa-circle-check"></i> 8 AC Rooms + Valet Parking</li>
+            <li><i class="fa-solid fa-circle-check"></i> Multi-Cuisine Veg Catering Included</li>
+          </ul>
+          <a href="https://wa.me/917367087455?text=Hello%20Royal%20Palace%20Banquet,%20I%20want%20details%20for%20the%20Platinum%20Grand%20Package." target="_blank" rel="noopener" class="btn-pkg-wa">
+            <i class="fa-brands fa-whatsapp"></i> Enquire Platinum Plan
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Date Availability Enquiry -->
+  <section class="enquiry-section" id="availability">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" style="color:#fbbf24;">Instant Date Check</span>
+        <h2>Check Your Event Date Availability</h2>
+        <p>Select your event date and guest count—send directly to our booking desk on WhatsApp.</p>
+      </div>
+
+      <div class="enquiry-card">
+        <form id="banquetForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bName">Your Name *</label>
+              <input type="text" id="bName" class="form-control" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="bPhone">WhatsApp Number *</label>
+              <input type="tel" id="bPhone" class="form-control" placeholder="10-digit mobile number" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bEvent">Event Type *</label>
+              <select id="bEvent" class="form-control" required>
+                <option value="Wedding / Baraat">Wedding / Baraat</option>
+                <option value="Reception">Reception</option>
+                <option value="Engagement / Ring Ceremony">Engagement / Ring Ceremony</option>
+                <option value="Birthd
