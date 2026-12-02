@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -663,4 +662,78 @@
           <h2>Want a Custom Website for Your Business at ₹4,999?</h2>
           <p>Includes 1-Year Free Domain, Cloud Hosting, SSL Security &amp; Delivery in 3–5 Days.</p>
         </div>
-        <a href="https://wa
+          <a href="https://wa.me/917367087455?text=Hello%20Shivganga%20Web%20Maker,%20I%20want%20to%20book%20the%20₹4,999%20website%20package." target="_blank" rel="noopener" class="btn-whatsapp-cta">
+          <i class="fa-brands fa-whatsapp"></i> Book Now on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-code"></i></div>
+            <div>Shivganga <span>Web Maker</span></div>
+          </a>
+          <p>High-speed, mobile-responsive websites for clinics, coaching institutes, real estate, and local businesses. Proudly serving clients from Loma, Bihar, India.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio &amp; Live Demos</a></li>
+            <li><a href="contact.html">Pricing &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Office &amp; Support</h4>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-location-dot" style="color: #38bdf8; margin-right: 6px;"></i> Loma, Bihar, India</li>
+            <li><a href="https://wa.me/917367087455" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color: #25d366; margin-right: 6px;"></i> +91 73670 87455</a></li>
+            <li><i class="fa-solid fa-globe" style="color: #38bdf8; margin-right: 6px;"></i> shivgangawebmaker.online</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear"></span> <strong>Shivganga Web Maker</strong> • Loma, Bihar, India. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/917367087455?text=Hi%20Shivganga%20Web%20Maker,%20I%20saw%20your%20portfolio%20demos." target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Chat with Shivganga Web Maker on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+      const icon = mobileMenuBtn.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-xmark');
+      });
+    });
+  </script>
+</body>
+</html>
