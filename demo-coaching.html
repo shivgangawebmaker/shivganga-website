@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -685,4 +684,49 @@
                 <option value="IIT-JEE Batch">IIT-JEE Main &amp; Advanced</option>
                 <option value="NEET-UG Batch">NEET-UG Medical</option>
                 <option value="Class 12 Board Special">Class 12 Board Special</option>
-              </
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sMedium">Medium *</label>
+              <select id="sMedium" class="form-control" required>
+                <option value="English Medium">English Medium</option>
+                <option value="Hindi Medium">Hindi Medium</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-wa">
+            <i class="fa-brands fa-whatsapp"></i> Register Free Demo on WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Apex Career Academy (Sample Demo Website) • Built by <a href="index.html">Shivganga Web Maker</a>, Loma, Bihar</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('coachingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('sName').value.trim();
+      const phone = document.getElementById('sPhone').value.trim();
+      const course = document.getElementById('sCourse').value;
+      const medium = document.getElementById('sMedium').value;
+
+      const msg =
+        `Hello Apex Career Academy,%0A` +
+        `I want to register for a Free Demo Class:%0A` +
+        `*Student:* ${encodeURIComponent(name)}%0A` +
+        `*Phone:* ${encodeURIComponent(phone)}%0A` +
+        `*Course:* ${encodeURIComponent(course)}%0A` +
+        `*Medium:* ${encodeURIComponent(medium)}`;
+
+      window.open(`https://wa.me/917367087455?text=${msg}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
